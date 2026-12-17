@@ -10,7 +10,7 @@
     python3 access_log_report.py access.log --since 2026-12-01T00:00 --exclude-static
     zcat access.log.*.gz | python3 access_log_report.py -
 
-SPDX-License-Identifier: MIT
+Copyright (c) 2026 HegiKats. All rights reserved.
 """
 
 from __future__ import annotations
