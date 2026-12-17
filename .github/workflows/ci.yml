@@ -3,14 +3,14 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
+    # 公式 Python イメージで動かす（ランナーに古い Python がなくても 3.9 を確認できる）
+    container: python:${{ matrix.python-version }}-slim
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.9", "3.11", "3.13"]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python-version }}
-      - run: pip install pytest ruff
+      - run: pip install --no-cache-dir pytest ruff
       - run: ruff check .
       - run: pytest -q
